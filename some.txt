@@ -1,0 +1,65 @@
+USE sys;
+CREATE TABLE patient (
+    pid INT,
+    fname VARCHAR(50),
+    lname VARCHAR(50),
+    age INT,
+    bg VARCHAR(10)
+);
+
+INSERT INTO patient(pid, fname, lname, age, bg) VALUES
+(1, 'madhava', 'reddy', 45, 'o+ve'),
+(2, 'abhinav', 'bandra', 45, 'o-ve'),
+(4, 'hari', 'kiran', 60, 'b-ve'),
+(3, 'madhava', 'kiran', 52, 'o+ve'),
+(5, 'veena', 'kumari', 42, NULL),
+(6, 'k_iran', 'kumar', 39, 'b-ve'),
+(2, 'abhinav', 'bandra', 45, 'o-ve'),
+(7, 'mahes%h', 'nambootri', 36, 'b+ve'),
+(8, 'rahul', 'kumar', 46, 'b-ve'),
+(9, 'bharat', 'kumar', 56, 'b-ve');
+
+
+SELECT * FROM sys.patient where fname like "a%";
+SELECT * FROM sys.patient where fname like "_a%";
+SELECT * FROM sys.patient where fname like "%a%";
+SELECT fname,age FROM sys.patient;
+SELECT * FROM sys.patient WHERE age>40;
+SELECT * FROM sys.patient WHERE  not age> 50 ;
+SELECT * FROM sys.patient WHERE  not age>=40 and age<=50 ;
+SELECT * FROM sys.patient WHERE  not age>50 and bg!='o+ve' ;
+SELECT * FROM sys.patient WHERE bg is not null;
+select * from sys.patient where age in (42,36,60);
+select * from sys.patient where age=42 or age=36 or age=60;
+select * from sys.patient where age!=42 or age!=36 or age!=60;
+select * from sys.patient where age>40 order by bg desc limit 3;
+SELECT * FROM sys.patient ORDER BY age DESC;
+SELECT * FROM sys.patient ORDER BY age DESC LIMIT 5,8;
+SELECT * FROM sys.patient WHERE  age BETWEEN 40 AND 45;
+SELECT * FROM sys.patient WHERE  age IN (45,42);
+SELECT * FROM sys.patient WHERE  age NOT IN (45,42);
+SELECT CONCAT(fname,lname) as FULLNAME,age FROM sys.patient order by age;
+SELECT CONCAT(fname,lname) as FULLNAME,bg FROM sys.patient order by bg desc;
+SELECT CONCAT(fname,lname,pid) FROM sys.patient order by concat('Hello'+fname+lname)desc;
+SELECT DISTINCT(age) FROM sys.patient;
+SELECT fname,age FROM sys.patient order by age;
+SELECT CONCAT_WS("-",fname,lname) as FULLNAME,age FROM sys.patient;
+SELECT LENGTH(fname) AS COUNT  FROM sys.patient;
+SELECT UPPER(fname) AS NAMES  FROM sys.patient;
+SELECT LOWER(fname) AS NAMES  FROM sys.patient;
+SELECT LEFT(fname,4) AS NAMES  FROM sys.patient;
+SELECT RIGHT(fname,4) AS NAMES  FROM sys.patient;
+SELECT SUM(age) FROM sys.patient;
+SELECT COUNT(fname) FROM sys.patient;
+select bg, count(*) as‘count’ from sys.patient group by bg;
+SELECT AVG(age) as Average FROM sys.patient;
+SELECT lname,MIN(age) as Minimum FROM sys.patient group by age,lname;
+SELECT bg,max(age) as maximum FROM sys.patient group by bg having max(age)>40;
+SELECT MAX(age) FROM sys.patient group by age;
+SELECT TRUNCATE(age,1) FROM sys.patient;
+SELECT CEIL(age) FROM sys.patient;
+SELECT FLOOR(age) FROM sys.patient;
+select fname from sys.patient group by fname;
+select p1.* from sys.patient p1 where 3=(select count(distinct(p2.pid)) from sys.patient p2 where p2.age>p1.age);
+SELECT *FROM sys.patient WHERE bg=(SELECT bg FROM sys.patient WHERE pid = 6);
+SELECT *FROM sys.patient WHERE age NOT IN (SELECT age FROM sys.patient WHERE pid IN (1, 3, 9));
